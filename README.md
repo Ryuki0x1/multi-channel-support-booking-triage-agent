@@ -1,0 +1,48 @@
+# Support and booking triage agent
+
+A Make.com demonstration that classifies fictional support and booking requests and places them in a human-review queue. It explores how a business could sort incoming requests while keeping a person responsible for the next action. The demonstration does **not** send replies or change bookings.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Fictional test request] --> B[Input filter]
+    B --> C[AI classification]
+    C --> D[Parse JSON]
+    D --> E{Route}
+    E -->|Candidate| F[Check duplicate and queue candidate]
+    E -->|Fallback| G[Check duplicate and queue for human review]
+    C -. Error .-> H[Retry / incomplete execution]
+    D -. Error .-> H
+```
+
+The triage scenario was verified inactive on 4 December 2026. A separate retention scenario was last verified inactive on 3 December. These are private test scenarios, not a deployed customer service. Manual runs use Make credits; check the account's current quota before running them.
+
+## Evidence from fictional tests
+
+| Check | Observed result |
+| --- | --- |
+| Input boundaries | Messages of 1 and 2,000 characters and event IDs of 1 and 64 allowed characters reached the queue. Blank, missing or 2,001-character messages, a missing event ID, and IDs with 65 characters or a slash stopped before AI. |
+| Known input gap | Numeric message and event ID values reached the queue. Strict JSON string types are not enforced. |
+| Deduplication | One review record remained after a sequential replay. A controlled candidate classification also verified that its duplicate guard stopped a second insertion. Concurrent behavior was not established. |
+| Candidate route | A classification substituted at the parser produced a timestamped `candidate_review` record. This tested downstream routing, not whether the model independently selected the route. The model mapping was restored afterward. |
+| Human-review fallback | On 4 December a fictional request passed through the real model and fallback; the queue retained the original message and `HUMAN_REVIEW`, with unvalidated confidence, urgency and draft fields empty. |
+| Failures and retention | AI and parser failure handling was exercised using invalid fictional inputs; retained cases were subsequently resolved. A manual retention test deleted one old fictional fixture and preserved a recent fixture and four undated records. The separate flow has a 30-day cutoff and limit of 20 records per run. |
+
+The webhook's default `Accepted` response does not prove the input passed validation or reached the queue. Model confidence is not calibrated, and classifications or generated advice may be wrong. These observations describe individual tests, not production readiness.
+
+## Explore the project
+
+- [Demo and test guide](DEMO.md) and [fictional payloads](examples/fictional-payloads.json).
+- [Redacted blueprint snapshot](triage-blueprint.redacted.json) is a **historic export**, not the current scenario. It predates the fallback safety change and webhook schema; import and reconnection have not been tested.
+- `node tools/sanitize-blueprint.cjs PRIVATE_EXPORT.json OUTPUT.json` runs the project-specific redaction helper without overwriting an existing output. Manually review every export before sharing: prompts and mappings can contain private information.
+
+The test webhook has no API-key authentication. A separate private test sender contains its URL; do not publish that scenario or its address. Before any real deployment, address input type enforcement, output validation, authentication, error responses, failed items and concurrency, and test any reconstructed configuration.
+
+## Ask an AI agent to explore this project
+
+Copy this prompt into an agent with access to this repository:
+
+```text
+Read README.md, DEMO.md, examples/fictional-payloads.json and the redacted blueprint in make-booking-triage-agent. Explain the business problem, the flow, the observed test evidence and its limitations. Distinguish the historic blueprint from the current private scenario and cite the relevant files. Do not claim to have imported or run it. Do not invoke webhooks, change scenarios, use credentials or spend credits.
+```

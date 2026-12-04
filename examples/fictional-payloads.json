@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "name": "valid_booking_change",
+      "expected": "passes the input filter; classification and route depend on the model response",
+      "payload": {
+        "channel": "test",
+        "sender": "fictional",
+        "message": "Please reschedule my fictional appointment.",
+        "booking_ref": "FICTIONAL-BOOKING",
+        "event_id": "example-booking-change-01"
+      }
+    },
+    {
+      "name": "missing_message",
+      "expected": "stops at the input filter before AI",
+      "payload": {
+        "channel": "test",
+        "sender": "fictional",
+        "event_id": "example-missing-message-01"
+      }
+    },
+    {
+      "name": "invalid_event_id_character",
+      "expected": "stops at the input filter before AI",
+      "payload": {
+        "channel": "test",
+        "sender": "fictional",
+        "message": "Fictional test request.",
+        "event_id": "example/invalid"
+      }
+    },
+    {
+      "name": "numeric_message_known_gap",
+      "expected": "known gap: a numeric message passed the filter in a previous test",
+      "payload": {
+        "channel": "test",
+        "sender": "fictional",
+        "message": 123,
+        "event_id": "example-numeric-message-01"
+      }
+    },
+    {
+      "name": "numeric_event_id_known_gap",
+      "expected": "known gap: a numeric event ID passed the filter in a previous test",
+      "payload": {
+        "channel": "test",
+        "sender": "fictional",
+        "message": "Fictional numeric identifier test.",
+        "event_id": 123
+      }
+    }
+  ]
+}
