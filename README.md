@@ -1,3 +1,18 @@
+<div align="center">
+
+![Support and booking triage](https://capsule-render.vercel.app/api?type=rect&color=241f2b&height=150&section=header&text=Support%20%2B%20Booking%20Triage&fontSize=36&fontColor=eadff3&fontAlignY=50)
+
+**Classify an inquiry. Route it to a person. Keep the evidence.**
+
+![Make](https://img.shields.io/badge/Workflow-Make-68547a?style=flat-square)
+![Review](https://img.shields.io/badge/Review-human%20queue-68547a?style=flat-square)
+![Fixtures](https://img.shields.io/badge/Data-fictional-68547a?style=flat-square)
+![Status](https://img.shields.io/badge/Snapshot-historical-68547a?style=flat-square)
+
+[Walkthrough](DEMO.md#account-free-walkthrough) · [How it works](#how-it-works) · [Test evidence](#evidence-from-fictional-tests) · [AI agent prompt](#ask-an-ai-agent-to-explore-this-project)
+
+</div>
+
 # Support and booking triage agent
 
 A Make workflow that classifies fictional support and booking requests and queues them for a person to review. The demo stops at the review queue.
