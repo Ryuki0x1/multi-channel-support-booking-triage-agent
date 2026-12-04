@@ -1,6 +1,6 @@
 <div align="center">
 
-![Support and booking triage](https://capsule-render.vercel.app/api?type=rect&color=241f2b&height=150&section=header&text=Support%20%2B%20Booking%20Triage&fontSize=36&fontColor=eadff3&fontAlignY=50)
+![Support and booking triage](https://capsule-render.vercel.app/api?type=waving&color=0:AA5A21,100:87316F&height=190&section=header&text=Support%20%2B%20Booking%20Triage&fontSize=36&fontColor=ffffff&fontAlignY=38&animation=fadeIn)
 
 **Classify an inquiry. Route it to a person. Keep the evidence.**
 
@@ -63,3 +63,5 @@ Copy this prompt into an agent with access to this repository:
 ```text
 Read README.md, DEMO.md, examples/fictional-payloads.json and the redacted blueprint in make-booking-triage-agent. Explain the business problem, the flow, the observed test evidence and its limitations. Distinguish the historic blueprint from the current private scenario and cite the relevant files. Do not claim to have imported or run it. Do not invoke webhooks, change scenarios, use credentials or spend credits.
 ```
+
+![Decorative wave](https://capsule-render.vercel.app/api?type=waving&color=0:AA5A21,100:87316F&height=90&section=footer)
