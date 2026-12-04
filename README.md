@@ -21,6 +21,10 @@ A Make workflow that classifies fictional support and booking requests and queue
 
 ## How it works
 
+The diagram reconstructs the node connections from the historical redacted blueprint. The current private scenario has a later fallback safety change.
+
+![Reconstruction of historical Make workflow with candidate, fallback and retry paths](https://raw.githubusercontent.com/Ryuki0x1/readme-screenshots/main/make-workflow-reconstruction.png)
+
 ```mermaid
 flowchart LR
     A[Fictional test request] --> B[Input filter]
