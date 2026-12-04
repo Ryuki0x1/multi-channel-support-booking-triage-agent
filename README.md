@@ -1,6 +1,6 @@
 <div align="center">
 
-![Support and booking triage](https://capsule-render.vercel.app/api?type=waving&color=0:AA5A21,100:87316F&height=190&section=header&text=Support%20%2B%20Booking%20Triage&fontSize=36&fontColor=ffffff&fontAlignY=38&animation=fadeIn)
+![Multi-Channel Support & Booking Triage Agent](https://capsule-render.vercel.app/api?type=waving&color=0:AA5A21,100:87316F&height=190&section=header&text=Multi-Channel%20Support%20%2B%20Booking&fontSize=33&fontColor=ffffff&fontAlignY=33&desc=Triage%20Agent&descAlignY=55&animation=fadeIn)
 
 **Classify an inquiry. Route it to a person. Keep the evidence.**
 
@@ -13,7 +13,7 @@
 
 </div>
 
-# Support and booking triage agent
+# Multi-Channel Support & Booking Triage Agent
 
 A Make workflow that classifies fictional support and booking requests and queues them for a person to review. The demo stops at the review queue.
 
