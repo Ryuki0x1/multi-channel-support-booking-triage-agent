@@ -1,6 +1,8 @@
 # Support and booking triage agent
 
-A Make.com demonstration that classifies fictional support and booking requests and places them in a human-review queue. It explores how a business could sort incoming requests while keeping a person responsible for the next action. The demonstration does **not** send replies or change bookings.
+A Make workflow that classifies fictional support and booking requests and queues them for a person to review. The demo stops at the review queue.
+
+[Follow the fictional walkthrough](DEMO.md#account-free-walkthrough) · [Inspect the redacted blueprint](triage-blueprint.redacted.json)
 
 ## How it works
 
