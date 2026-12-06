@@ -9,7 +9,7 @@
 ![Fixtures](https://img.shields.io/badge/Data-fictional-68547a?style=flat-square)
 ![Status](https://img.shields.io/badge/Snapshot-historical-68547a?style=flat-square)
 
-[Walkthrough](DEMO.md#account-free-walkthrough) · [How it works](#how-it-works) · [Test evidence](#evidence-from-fictional-tests) · [AI agent prompt](#ask-an-ai-agent-to-explore-this-project)
+[Walkthrough](DEMO.md#account-free-walkthrough) · [How it works](#how-it-works) · [Test evidence](#evidence-from-fictional-tests)
 
 </div>
 
@@ -59,13 +59,3 @@ The webhook's default `Accepted` response does not prove the input passed valida
 - `node tools/sanitize-blueprint.cjs PRIVATE_EXPORT.json OUTPUT.json` runs the project-specific redaction helper without overwriting an existing output. Manually review every export before sharing: prompts and mappings can contain private information.
 
 The test webhook has no API-key authentication. A separate private test sender contains its URL; do not publish that scenario or its address. Before any real deployment, address input type enforcement, output validation, authentication, error responses, failed items and concurrency, and test any reconstructed configuration.
-
-## Ask an AI agent to explore this project
-
-Copy this prompt into an agent with access to this repository:
-
-```text
-Read README.md, DEMO.md, examples/fictional-payloads.json and the redacted blueprint in make-booking-triage-agent. Explain the business problem, the flow, the observed test evidence and its limitations. Distinguish the historic blueprint from the current private scenario and cite the relevant files. Do not claim to have imported or run it. Do not invoke webhooks, change scenarios, use credentials or spend credits.
-```
-
-![Decorative wave](https://capsule-render.vercel.app/api?type=waving&color=0:AA5A21,100:87316F&height=90&section=footer)
